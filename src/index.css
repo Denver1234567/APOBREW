@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- design tokens: one set per theme; components only use the semantic names ---- */
+:root {
+  --page: #fafaf9;
+  --surface: #ffffff;
+  --subtle: #f3f3f1;
+  --line: #e5e5e1;
+  --ink: #1a1a18;
+  --ink-2: #44443f;
+  --muted: #74746d;
+  --accent: #1f6f4a;
+  --accent-hover: #185a3b;
+  --accent-ink: #ffffff;
+
+  --ok-bg: #dff3e7;     --ok-fg: #14532d;
+  --lime-bg: #eaf3d2;   --lime-fg: #3f5212;
+  --warn-bg: #fbefc9;   --warn-fg: #7a4a06;
+  --orange-bg: #fde4d0; --orange-fg: #8a3b0b;
+  --bad-bg: #fbdcdc;    --bad-fg: #9b1c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0e0f0e;
+  --surface: #161817;
+  --subtle: #1e211f;
+  --line: #2a2d2b;
+  --ink: #ededea;
+  --ink-2: #c6c6c0;
+  --muted: #8d8f89;
+  --accent: #5cc08f;
+  --accent-hover: #79d1a4;
+  --accent-ink: #07130c;
+
+  --ok-bg: #12301f;     --ok-fg: #8bdcad;
+  --lime-bg: #26300f;   --lime-fg: #c5dd7e;
+  --warn-bg: #3a2c0a;   --warn-fg: #f1cd78;
+  --orange-bg: #3d2010; --orange-fg: #f2b184;
+  --bad-bg: #3d1717;    --bad-fg: #f4a3a3;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok-bg: var(--ok-bg);       --color-ok-fg: var(--ok-fg);
+  --color-lime-bg: var(--lime-bg);   --color-lime-fg: var(--lime-fg);
+  --color-warn-bg: var(--warn-bg);   --color-warn-fg: var(--warn-fg);
+  --color-orange-bg: var(--orange-bg); --color-orange-fg: var(--orange-fg);
+  --color-bad-bg: var(--bad-bg);     --color-bad-fg: var(--bad-fg);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .15s ease, color .15s ease;
+}
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.btn { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-accent-ink hover:bg-accent-hover; }
+.btn-green { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-accent-ink hover:bg-accent-hover; }
+.btn-ghost { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 border border-line bg-surface text-ink hover:bg-subtle; }
+.btn-danger { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 bg-bad-bg text-bad-fg hover:brightness-95; }
+.input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25; }
+.card { @apply rounded-xl border border-line bg-surface p-4 sm:p-5; }
+.label { @apply mb-1 block text-xs font-medium text-muted; }
