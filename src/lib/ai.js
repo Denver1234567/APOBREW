@@ -27,7 +27,7 @@ export async function assessImage(file) {
     try {
       res = await fetch(aiUrl, { method: 'POST', body: fd })
     } catch {
-      throw new Error('Cannot reach the AI grading service. Start it (see apobrew_train/README.md) and try again.')
+      throw new Error('Cannot reach the AI grading service. Start it (see apobrewai_train/README.md) and try again.')
     }
     if (!res.ok) {
       const detail = await res.json().catch(() => ({}))
